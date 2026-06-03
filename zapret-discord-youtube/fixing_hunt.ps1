@@ -11,8 +11,13 @@ function Pause-AnyKey {
 }
 
 # 1. Сообщение перед тестами
+Write-Host "Исправление сетевых проблем в Hunt Showdown..." -ForegroundColor Green
+Write-Host "==================================" -ForegroundColor Green
+Write-Host " " -ForegroundColor Green
+Write-Host "Установленные сервисы запрета будут отключены."
 Write-Host "Дождитесь завершения тестов. Запомните вариант запрета, в котором меньше всего красных ошибок."
 Write-Host "В конце теста покажет название самого успешного bat файла."
+Write-Host "Например: Best config: general (FAKE TLS AUTO ALT3).bat"
 Write-Host "Тест запустится через 7 секунд. После тестов нажмите что-нибудь для продолжения." -ForegroundColor Cyan
 Start-Sleep -Seconds 7
 
@@ -109,9 +114,10 @@ Write-Host "`nПосле перезагрузки:" -ForegroundColor Red
 Write-Host "1) Попробуйте запустить игру и подключиться без запуска запрета" -ForegroundColor Green
 Write-Host "2) Если не подключится, запустите запрет (или установите службу), имя который вы записали после успешного теста." -ForegroundColor Green
 Write-Host "3) Если с запретом не получается, попробуйте разные комбинации настроек" -ForegroundColor Green
-Write-Host "4. Game Filter" -ForegroundColor Green
-Write-Host "5. IPSet Filter" -ForegroundColor Green
-Write-Host "в файле папки запрета service.bat`n" -ForegroundColor Green
+Write-Host "   4. Game Filter" -ForegroundColor Green
+Write-Host "   5. IPSet Filter" -ForegroundColor Green
+Write-Host "   в файле папки запрета service.bat`n" -ForegroundColor Green
+Write-Host "4) Попробуйте выключить антивирус и файервол и повторить подключение запрета и игры." -ForegroundColor Green
 
 # 9. Запрос перезагрузки
 $reboot = Read-Host "Перезагрузить компьютер сейчас? [Y/N]"

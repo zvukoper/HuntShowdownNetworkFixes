@@ -214,11 +214,11 @@ cls
 :: Require PowerShell 3.0+
 powershell -NoProfile -Command "if ($PSVersionTable -and $PSVersionTable.PSVersion -and $PSVersionTable.PSVersion.Major -ge 3) { exit 0 } else { exit 1 }" >nul 2>&1
 if %errorLevel% neq 0 (
-    echo PowerShell 3.0 or newer is required.
-    echo Please upgrade PowerShell and rerun this script.
+    echo Для этой программы нужен PowerShell 3.0.
+    echo Обновите PowerShell и перезапустите прогрммму.
     echo.
     pause
-    goto menu
+    exit /b 0
 )
 
 echo Starting configuration tests in PowerShell window...
